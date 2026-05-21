@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Research Contract Adviser · University of Auckland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d2240;
+  --navy-mid:#163660;
+  --gold:#c8961e;
+  --gold-lt:#f5e6b8;
+  --bg:#f5f3ee;
+  --surface:#ffffff;
+  --border:#e0dbd0;
+  --border-strong:#c8c2b4;
+  --text:#1a1a1a;
+  --muted:#6b6660;
+  --hint:#9e9890;
+  --green-bg:#eef7ea;--green-bd:#9fcf8a;--green-tx:#2d6e1a;
+  --amber-bg:#fef7e8;--amber-bd:#f0c060;--amber-tx:#7a4e00;
+  --red-bg:#fef0f0;  --red-bd:#f0a0a0;  --red-tx:#8b1a1a;
+  --blue-bg:#edf4fd; --blue-bd:#90bff0; --blue-tx:#1a4a80;
+  --r:10px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ── Header ── */
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 32px;height:62px;flex-shrink:0}
+.logo{width:34px;height:34px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:16px;color:var(--navy);font-weight:500;flex-shrink:0}
+.header-text h1{font-family:'Lora',serif;font-size:17px;font-weight:400;letter-spacing:.01em}
+.header-text p{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
+.ai-tag{margin-left:auto;font-size:11px;color:var(--gold-lt);border:1px solid rgba(200,150,30,.35);border-radius:20px;padding:3px 11px;letter-spacing:.04em}
+
+/* ── Layout ── */
+main{flex:1;display:grid;grid-template-columns:320px 1fr;gap:24px;padding:28px 32px;max-width:1280px;width:100%;margin:0 auto}
+
+/* ── Panel ── */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;align-self:start}
+.panel-title{font-family:'Lora',serif;font-size:18px;font-weight:400;color:var(--navy);margin-bottom:4px}
+.panel-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+
+/* ── Drop zone ── */
+.dropzone{border:1.5px dashed var(--border-strong);border-radius:var(--r);padding:28px 16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;margin-bottom:14px}
+.dropzone:hover,.dropzone.over{border-color:var(--navy-mid);background:#f0eee8}
+.dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{font-size:30px;color:var(--hint);margin-bottom:8px;display:block;transition:color .2s}
+.dropzone:hover .dz-icon{color:var(--navy-mid)}
+.dz-main{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.dz-hint{font-size:12px;color:var(--hint)}
+
+/* File pill */
+.file-pill{display:none;align-items:center;gap:9px;background:#f0ede6;border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin-bottom:14px;font-size:13px}
+.file-pill .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--navy);font-weight:500}
+.file-pill .fsize{color:var(--hint);font-size:11px;flex-shrink:0}
+.file-pill button{background:none;border:none;cursor:pointer;color:var(--hint);font-size:16px;line-height:1;padding:0;transition:color .15s}
+.file-pill button:hover{color:var(--text)}
+
+/* Buttons */
+.btn{width:100%;padding:11px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.01em}
+.btn-primary{background:var(--navy);color:#fff;border:none;margin-bottom:8px}
+.btn-primary:hover:not(:disabled){background:var(--navy-mid)}
+.btn-primary:active:not(:disabled){transform:scale(.99)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-outline{background:none;color:var(--muted);border:1px solid var(--border);font-size:13px;padding:9px}
+.btn-outline:hover{background:#f5f2ec;border-color:var(--border-strong)}
+
+/* Legend */
+.legend{margin-top:24px;display:flex;flex-direction:column;gap:9px}
+.leg{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45}
+.leg-dot{width:9px;height:9px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.leg strong{font-weight:500;color:var(--text)}
+.leg span{color:var(--muted)}
+
+/* ── Right panel ── */
+.content{display:flex;flex-direction:column;gap:16px}
+
+/* Placeholder */
+.placeholder{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:64px 32px;text-align:center}
+.ph-icon{font-size:44px;margin-bottom:16px;display:block;opacity:.35}
+.ph-title{font-family:'Lora',serif;font-size:22px;font-weight:400;color:var(--navy);margin-bottom:8px}
+.ph-body{font-size:14px;color:var(--muted);line-height:1.7;max-width:340px;margin:0 auto}
+
+/* Loading */
+.loading{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:64px 32px;text-align:center;display:none}
+.spin{width:38px;height:38px;border:2.5px solid var(--border);border-top-color:var(--navy);border-radius:50%;animation:spin .85s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{font-family:'Lora',serif;font-size:18px;font-weight:400;color:var(--navy);margin-bottom:6px}
+.loading-sub{font-size:13px;color:var(--muted)}
+.progress-steps{display:flex;flex-direction:column;gap:6px;margin-top:20px;max-width:260px;margin-left:auto;margin-right:auto;text-align:left}
+.step{font-size:12px;color:var(--hint);display:flex;align-items:center;gap:7px;transition:color .3s}
+.step.active{color:var(--navy);font-weight:500}
+.step.done{color:var(--green-tx)}
+.step-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* Error */
+.error-box{background:var(--red-bg);border:1px solid var(--red-bd);border-radius:var(--r);padding:18px 22px;font-size:14px;color:var(--red-tx);display:none;align-items:flex-start;gap:12px;line-height:1.6}
+
+/* Report */
+.report{display:none;flex-direction:column;gap:14px}
+
+/* Report header card */
+.report-head{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rh-left h2{font-family:'Lora',serif;font-size:19px;font-weight:400;color:var(--navy)}
+.rh-left p{font-size:12px;color:var(--hint);margin-top:3px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 10px;border-radius:20px;font-weight:500;border:1px solid}
+.chip-g{background:var(--green-bg);color:var(--green-tx);border-color:var(--green-bd)}
+.chip-a{background:var(--amber-bg);color:var(--amber-tx);border-color:var(--amber-bd)}
+.chip-r{background:var(--red-bg);color:var(--red-tx);border-color:var(--red-bd)}
+.chip-b{background:var(--blue-bg);color:var(--blue-tx);border-color:var(--blue-bd)}
+
+/* Flag accordion */
+.flag-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.flag-head{display:flex;align-items:center;gap:11px;padding:14px 20px;cursor:pointer;user-select:none;transition:filter .15s}
+.flag-head:hover{filter:brightness(.97)}
+.fh-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.fh-label{font-size:14px;font-weight:500;flex:1}
+.fh-count{font-size:12px;opacity:.65;margin-right:4px}
+.fh-chev{font-size:12px;opacity:.5;transition:transform .2s}
+.fh-chev.open{transform:rotate(180deg)}
+.flag-body{padding:4px 20px 18px;display:none}
+.flag-body.open{display:block}
+
+.flag-green .flag-head{background:var(--green-bg);border-bottom:1px solid var(--green-bd)}
+.flag-amber .flag-head{background:var(--amber-bg);border-bottom:1px solid var(--amber-bd)}
+.flag-red   .flag-head{background:var(--red-bg);  border-bottom:1px solid var(--red-bd)}
+.flag-blue  .flag-head{background:var(--blue-bg); border-bottom:1px solid var(--blue-bd)}
+.flag-green{border-color:var(--green-bd)}
+.flag-amber{border-color:var(--amber-bd)}
+.flag-red  {border-color:var(--red-bd)}
+.flag-blue {border-color:var(--blue-bd)}
+.flag-green .fh-dot{background:var(--green-tx)}
+.flag-amber .fh-dot{background:var(--amber-tx)}
+.flag-red   .fh-dot{background:var(--red-tx)}
+.flag-blue  .fh-dot{background:var(--blue-tx)}
+.flag-green .fh-label{color:var(--green-tx)}
+.flag-amber .fh-label{color:var(--amber-tx)}
+.flag-red   .fh-label{color:var(--red-tx)}
+.flag-blue  .fh-label{color:var(--blue-tx)}
+
+/* Clause items */
+.clause{border-left:2.5px solid;padding:10px 13px;margin:12px 0;border-radius:0 7px 7px 0}
+.flag-green .clause{border-color:var(--green-tx);background:var(--green-bg)}
+.flag-amber .clause{border-color:var(--amber-tx);background:var(--amber-bg)}
+.flag-red   .clause{border-color:var(--red-tx);  background:var(--red-bg)}
+.flag-blue  .clause{border-color:var(--blue-tx); background:var(--blue-bg)}
+.clause-title{font-weight:500;font-size:13.5px;margin-bottom:4px}
+.clause-snippet{font-style:italic;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-family:'Lora',serif}
+.clause-rationale{font-size:13px;color:var(--text);line-height:1.55}
+.clause-rationale strong{color:var(--muted);font-weight:400}
+
+/* Raw fallback */
+.raw-report{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;font-size:13.5px;line-height:1.85;white-space:pre-wrap;color:var(--text)}
+
+/* Disclaimer */
+.disclaimer{font-size:12px;color:var(--hint);text-align:center;padding:6px 0 2px;line-height:1.6}
+
+/* Responsive */
+@media(max-width:780px){main{grid-template-columns:1fr;padding:16px}header{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">U</div>
+  <div class="header-text">
+    <h1>Research Contract Adviser</h1>
+    <p>University of Auckland · RGC Team</p>
+  </div>
+  <div class="ai-tag">AI Proof of Concept</div>
+</header>
+
+<main>
+  <!-- ── Left: upload ── -->
+  <aside>
+    <div class="panel">
+      <h2 class="panel-title">Upload contract</h2>
+      <p class="panel-sub">Upload a research contract PDF to receive an automated review against UoA standard positions.</p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf"/>
+        <span class="dz-icon">📄</span>
+        <div class="dz-main">Drop PDF here</div>
+        <div class="dz-hint">or click to browse</div>
+      </div>
+
+      <div class="file-pill" id="filePill">
+        <span>📎</span>
+        <span class="fname" id="fileName"></span>
+        <span class="fsize" id="fileSize"></span>
+        <button onclick="clearFile()" title="Remove">✕</button>
+      </div>
+
+      <button class="btn btn-primary" id="btnReview" disabled onclick="submitReview()">
+        <span id="btnLabel">Select a contract first</span>
+      </button>
+      <button class="btn btn-outline" onclick="loadDemo()">▶ Load demo report</button>
+
+      <div class="legend">
+        <div class="leg"><div class="leg-dot" style="background:var(--green-tx)"></div><div><strong>Green</strong> <span>— Aligns with UoA position</span></div></div>
+        <div class="leg"><div class="leg-dot" style="background:var(--amber-tx)"></div><div><strong>Amber</strong> <span>— Requires contract manager review</span></div></div>
+        <div class="leg"><div class="leg-dot" style="background:var(--red-tx)"></div><div><strong>Red</strong> <span>— Conflicts with UoA position</span></div></div>
+        <div class="leg"><div class="leg-dot" style="background:var(--blue-tx)"></div><div><strong>Blue</strong> <span>— Not covered in UoA position</span></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Right: report ── -->
+  <section class="content">
+
+    <div class="placeholder" id="placeholder">
+      <span class="ph-icon">📋</span>
+      <div class="ph-title">Ready to review</div>
+      <p class="ph-body">Upload a contract PDF and click <em>Review contract</em> — the agent will analyse it against UoA standard positions and return a structured flag report.</p>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spin"></div>
+      <div class="loading-title">Analysing contract…</div>
+      <div class="loading-sub">This usually takes 30–90 seconds</div>
+      <div class="progress-steps">
+        <div class="step" id="s1"><div class="step-dot"></div>Uploading PDF to Azure</div>
+        <div class="step" id="s2"><div class="step-dot"></div>Creating agent thread</div>
+        <div class="step" id="s3"><div class="step-dot"></div>Running contract analysis</div>
+        <div class="step" id="s4"><div class="step-dot"></div>Generating flag report</div>
+      </div>
+    </div>
+
+    <div class="error-box" id="errorBox">
+      <span style="font-size:20px;flex-shrink:0">⚠️</span>
+      <div><strong>Something went wrong</strong><br/><span id="errorMsg"></span></div>
+    </div>
+
+    <div class="report" id="report">
+      <div class="report-head">
+        <div class="rh-left">
+          <h2 id="reportTitle">Contract review</h2>
+          <p id="reportMeta"></p>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="flagSections"></div>
+      <div class="disclaimer">⚠️ AI-assisted review only. All outputs require human review before any decisions are made. Not legal advice.</div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────
+const API_BASE = '';   // empty = same origin; set to 'http://localhost:8000' for dev
+let selectedFile = null;
+
+// ── File handling ─────────────────────────────────────────────────────────
+const fileInput = document.getElementById('fileInput');
+const dropzone  = document.getElementById('dropzone');
+
+fileInput.addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0]); });
+
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('over'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('over'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault(); dropzone.classList.remove('over');
+  if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+});
+
+function setFile(f) {
+  if (!f.name.toLowerCase().endsWith('.pdf')) { alert('Please select a PDF file.'); return; }
+  selectedFile = f;
+  dropzone.style.display = 'none';
+  const pill = document.getElementById('filePill');
+  pill.style.display = 'flex';
+  document.getElementById('fileName').textContent = f.name;
+  document.getElementById('fileSize').textContent = formatBytes(f.size);
+  document.getElementById('btnReview').disabled = false;
+  document.getElementById('btnLabel').textContent = 'Review contract';
+}
+
+function clearFile() {
+  selectedFile = null;
+  fileInput.value = '';
+  dropzone.style.display = 'block';
+  document.getElementById('filePill').style.display = 'none';
+  document.getElementById('btnReview').disabled = true;
+  document.getElementById('btnLabel').textContent = 'Select a contract first';
+}
+
+function formatBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b/1024).toFixed(1) + ' KB';
+  return (b/(1024*1024)).toFixed(1) + ' MB';
+}
+
+// ── UI states ─────────────────────────────────────────────────────────────
+function showState(state) {
+  document.getElementById('placeholder').style.display = state==='placeholder' ? 'block' : 'none';
+  document.getElementById('loading').style.display     = state==='loading'     ? 'block' : 'none';
+  document.getElementById('errorBox').style.display    = state==='error'       ? 'flex'  : 'none';
+  document.getElementById('report').style.display      = state==='report'      ? 'flex'  : 'none';
+}
+
+// ── Progress animation ────────────────────────────────────────────────────
+let stepTimer = null;
+function animateSteps() {
+  const steps = ['s1','s2','s3','s4'];
+  let i = 0;
+  steps.forEach(id => document.getElementById(id).className = 'step');
+  stepTimer = setInterval(() => {
+    if (i > 0) { document.getElementById(steps[i-1]).className = 'step done'; }
+    if (i < steps.length) { document.getElementById(steps[i]).className = 'step active'; i++; }
+  }, 900);
+}
+function stopSteps() { if (stepTimer) { clearInterval(stepTimer); stepTimer = null; } }
+
+// ── Submit real review ────────────────────────────────────────────────────
+async function submitReview() {
+  if (!selectedFile) return;
+  showState('loading');
+  animateSteps();
+  document.getElementById('btnReview').disabled = true;
+  document.getElementById('btnLabel').textContent = 'Analysing…';
+
+  const form = new FormData();
+  form.append('file', selectedFile);
+
+  try {
+    const res  = await fetch(API_BASE + '/review', { method: 'POST', body: form });
+    const data = await res.json();
+    stopSteps();
+    if (!res.ok) { showError(data.detail || 'Unknown error'); return; }
+    renderReport(data.report, data.filename || selectedFile.name);
+  } catch (err) {
+    stopSteps();
+    showError('Could not reach the server. Is the backend running?');
+  } finally {
+    document.getElementById('btnReview').disabled = false;
+    document.getElementById('btnLabel').textContent = 'Review contract';
+  }
+}
+
+function showError(msg) {
+  document.getElementById('errorMsg').textContent = msg;
+  showState('error');
+}
+
+// ── Render report ─────────────────────────────────────────────────────────
+function renderReport(reportText, filename) {
+  document.getElementById('reportTitle').textContent = filename.replace(/\.pdf$/i, '');
+  document.getElementById('reportMeta').textContent  =
+    'Analysed ' + new Date().toLocaleString('en-NZ', {dateStyle:'medium', timeStyle:'short'});
+
+  // Try to parse structured sections from the agent output
+  const sections = parseReport(reportText);
+  const counts   = {green: sections.green.length, amber: sections.amber.length,
+                    red:   sections.red.length,   blue:  sections.blue.length};
+
+  // Summary chips
+  document.getElementById('chips').innerHTML = `
+    <span class="chip chip-g">${counts.green} green</span>
+    <span class="chip chip-a">${counts.amber} amber</span>
+    <span class="chip chip-r">${counts.red} red</span>
+    <span class="chip chip-b">${counts.blue} blue</span>`;
+
+  const defs = [
+    {key:'green', label:'Green flags — align with UoA position',           cls:'flag-green', defaultOpen: false},
+    {key:'amber', label:'Amber flags — requires contract manager review',   cls:'flag-amber', defaultOpen: true},
+    {key:'red',   label:'Red flags — conflicts with UoA position',          cls:'flag-red',   defaultOpen: true},
+    {key:'blue',  label:'Blue flags — not covered in UoA position',         cls:'flag-blue',  defaultOpen: false},
+  ];
+
+  const container = document.getElementById('flagSections');
+  container.innerHTML = '';
+
+  const anyParsed = Object.values(sections).some(arr => arr.length > 0);
+
+  if (anyParsed) {
+    defs.forEach((def, i) => {
+      const clauses = sections[def.key];
+      const bodyId  = 'fb' + i;
+      const open    = def.defaultOpen && clauses.length > 0;
+      const el      = document.createElement('div');
+      el.className  = 'flag-card ' + def.cls;
+      el.innerHTML  = `
+        <div class="flag-head" onclick="toggleSection('${bodyId}', this)">
+          <div class="fh-dot"></div>
+          <div class="fh-label">${def.label}</div>
+          <span class="fh-count">${clauses.length} item${clauses.length!==1?'s':''}</span>
+          <span class="fh-chev ${open?'open':''}">▾</span>
+        </div>
+        <div class="flag-body ${open?'open':''}" id="${bodyId}">
+          ${clauses.length === 0
+            ? '<p style="font-size:13px;color:var(--hint);padding:8px 0">No items identified in this category.</p>'
+            : clauses.map(c => `
+              <div class="clause">
+                <div class="clause-title">${escHtml(c.title)}</div>
+                ${c.snippet ? `<div class="clause-snippet">"${escHtml(c.snippet)}"</div>` : ''}
+                <div class="clause-rationale"><strong>Rationale:</strong> ${escHtml(c.rationale)}</div>
+              </div>`).join('')}
+        </div>`;
+      container.appendChild(el);
+    });
+  } else {
+    // Fallback: show raw text if parsing failed
+    const raw = document.createElement('div');
+    raw.className = 'raw-report';
+    raw.textContent = reportText;
+    container.appendChild(raw);
+  }
+
+  showState('report');
+}
+
+// ── Parse agent output into structured sections ───────────────────────────
+// Handles Markdown from agent: #### 1) Green Flags, - **Clause [X] – Title:** "snippet"  **Rationale:**
+function parseReport(text) {
+  const result = {green:[], amber:[], red:[], blue:[]};
+  const sectionPatterns = [
+    {key:'green', re:/(?:#{1,4}\s*)?1[).]\s*green\s*flags?/i},
+    {key:'amber', re:/(?:#{1,4}\s*)?2[).]\s*amber\s*flags?/i},
+    {key:'red',   re:/(?:#{1,4}\s*)?3[).]\s*red\s*flags?/i},
+    {key:'blue',  re:/(?:#{1,4}\s*)?4[).]\s*blue\s*flags?/i},
+  ];
+  const allMatches = [];
+  sectionPatterns.forEach(({key, re}) => {
+    const m = re.exec(text);
+    if (m) allMatches.push({key, idx: m.index});
+  });
+  allMatches.sort((a,b) => a.idx - b.idx);
+  for (let i = 0; i < allMatches.length; i++) {
+    const {key, idx} = allMatches[i];
+    const end = i+1 < allMatches.length ? allMatches[i+1].idx : text.length;
+    result[key] = parseClauses(text.slice(idx, end));
+  }
+  return result;
+}
+
+function parseClauses(text) {
+  const clauses = [];
+  // Match: - **Clause [10] – Title:** or - Clause 5.4 — Title
+  const clauseRe = /(?:^|\n)[\-\*• ]+ ?\**\s*(Clause\s*[\[\(]?[\w.\d]+[\]\)]?[\s\-\u2013\u2014:]+[^\n\*:]{2,60})\**\s*:/gm;
+  let m;
+  const positions = [];
+  while ((m = clauseRe.exec(text)) !== null) {
+    positions.push({title: m[1].replace(/\*+/g,'').trim(), idx: m.index});
+  }
+  for (let i = 0; i < positions.length; i++) {
+    const start = positions[i].idx;
+    const end   = i+1 < positions.length ? positions[i+1].idx : text.length;
+    const block = text.slice(start, end);
+    // Quoted snippet
+    const snipM = /["""\u201c\u201d]([^"""\u201c\u201d]{10,300})["""\u201c\u201d]/.exec(block);
+    // Rationale after **Rationale:** or Rationale:
+    const ratM  = /\*{0,2}[Rr]ationale[:\*\s]+([\s\S]+?)(?:\n\n|\n-|$)/.exec(block);
+    clauses.push({
+      title:     positions[i].title.replace(/【[^】]*】/g,'').trim(),
+      snippet:   snipM ? snipM[1].trim() : '',
+      rationale: ratM  ? ratM[1].replace(/\*+/g,'').replace(/【[^】]*】/g,'').trim() : '',
+    });
+  }
+  return clauses;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleSection(id, headEl) {
+  const body = document.getElementById(id);
+  const chev = headEl.querySelector('.fh-chev');
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+
+// ── Demo data (no backend needed) ────────────────────────────────────────
+const DEMO_REPORT = `
+1) Green Flags – Align with UoA Position
+
+• Clause 4.1 — IP Ownership: "All intellectual property created in the course of this research shall vest in the University."
+  Rationale: Aligns with UoA's standard position that all foreground IP generated using University resources remains with UoA.
+
+• Clause 7.2 — Publication Rights: "The University retains the unconditional right to publish research outcomes subject to a 30-day sponsor review."
+  Rationale: Consistent with UoA's open-publication policy. The 30-day review window is within the acceptable range per standard template.
+
+• Clause 12 — Governing Law: "This agreement is governed by the laws of New Zealand."
+  Rationale: UoA standard position requires New Zealand governing law. Clause fully complies.
+
+2) Amber Flags – Requires Contract Manager Review
+
+• Clause 9.3 — Confidentiality Term: "Confidentiality obligations shall survive termination for ten (10) years."
+  Rationale: Partial alignment; deviation — UoA standard is 5 years post-termination. The 10-year term exceeds this and may restrict future research activities. Contract manager should assess impact.
+
+• Clause 11 — Indemnification Scope: "Each party shall indemnify the other against any and all third-party claims arising from this agreement."
+  Rationale: Mutual indemnity is acceptable in principle, but the uncapped scope of 'any and all claims' is broader than UoA template language. Legal review of liability cap recommended.
+
+3) Red Flags – Conflicts with UoA Position
+
+• Clause 5.4 — Exclusive Licence: "Sponsor is hereby granted an exclusive, irrevocable, worldwide licence to all Foreground IP developed under this agreement."
+  Rationale: Conflicts with UoA standard position. UoA does not grant exclusive IP licences in standard research contracts without explicit approval from the Vice-Chancellor and Commercial Office.
+
+4) Blue Flags – Not Covered in UoA Position
+
+• Clause 16 — Force Majeure: "Neither party shall be liable for delays or failures caused by events reasonably beyond their control, including pandemic, natural disaster, or government action."
+  Rationale: Not addressed in current UoA standard contracting positions. No immediate concern identified, but the RGC team should note this clause for future template review.
+
+• Clause 18 — Dispute Escalation: "Any dispute shall be referred to a jointly appointed mediator prior to commencing arbitration proceedings."
+  Rationale: Mediation-first escalation is not covered in UoA's documented standard positions. No benchmark exists to evaluate this clause against; flagged for awareness.
+`;
+
+function loadDemo() {
+  showState('loading');
+  animateSteps();
+  setTimeout(() => {
+    stopSteps();
+    renderReport(DEMO_REPORT.trim(), 'UoA_Research_Agreement_Demo.pdf');
+  }, 2000);
+}
+</script>
+</body>
+</html>
